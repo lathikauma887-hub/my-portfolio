@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Lathika | Biomedical Engineering Portfolio</title>
+    <meta name="description" content="Personal portfolio of M. Lathika, a passionate Biomedical Engineering student specializing in medical devices, IoT healthcare systems, and technical innovations.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Entrance Landing / Splash Screen Overlay -->
+    <div id="entrance-splash" class="entrance-overlay">
+        <div class="entrance-content">
+            <!-- Beating heart pulse / ECG vector -->
+            <div class="scanner-container">
+                <svg class="scanner-svg" viewBox="0 0 400 150">
+                    <path class="scanner-pulse" d="M 0 75 L 120 75 L 140 25 L 160 125 L 180 5 L 200 145 L 220 50 L 240 85 L 260 75 L 400 75" fill="none" stroke="url(#scanner-gradient)" stroke-width="4" />
+                    <defs>
+                        <linearGradient id="scanner-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00f5d4" />
+                            <stop offset="100%" stop-color="#9d4edd" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="scanner-laser"></div>
+            </div>
+            
+            <h1 class="entrance-title">M. LATHIKA</h1>
+            <p class="entrance-tag">BIOMEDICAL ENGINEERING SYSTEM</p>
+            
+            <!-- Loading progress bar -->
+            <div class="loading-bar-container">
+                <div class="loading-bar-fill"></div>
+                <span class="loading-text">BOOTING CORE TELEMETRY... 0%</span>
+            </div>
+            
+            <!-- Enter button -->
+            <button id="enter-btn" class="enter-portfolio-btn" disabled>
+                INITIALIZING <i class="fa-solid fa-microchip"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas for floating biotech particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Custom Cursor Glow Element -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Header & Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#hero" class="logo">
+                <span class="logo-accent">&lt;</span>LATHIKA<span class="logo-accent">.BME /&gt;</span>
+            </a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#about" class="nav-link active">About</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link nav-btn">Contact Me</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle visual theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <!-- Hamburger Menu Mobile Toggle -->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open navigation menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-pretitle">Welcome to the future of healthcare technology</span>
+                    <h1 class="hero-title">M. Lathika</h1>
+                    <h2 class="hero-subtitle">I'm a <span class="typing-text">Biomedical Engineering Student</span></h2>
+                    <p class="hero-tagline">“Passionate about Medical Technology, Programming, and Innovation.”</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#contact" class="btn btn-secondary">Contact Me <i class="fa-solid fa-envelope"></i></a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="mailto:lathikauma887@gmail.com" class="social-icon" aria-label="Send Email">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Biological/Cyber SVG Artwork -->
+                <div class="hero-image-wrapper">
+                    <div class="glow-orb"></div>
+                    <div class="bio-tech-illustration">
+                        <!-- Profile Photo Frame Inside Rotating Rings -->
+                        <div class="profile-photo-container">
+                            <img src="lathika.jpg" alt="M. Lathika" class="profile-photo">
+                            <div class="profile-photo-overlay"></div>
+                        </div>
+                        <svg class="hologram-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer rotating tech circle -->
+                            <circle class="spin-circle" cx="250" cy="250" r="180" stroke="url(#cyan-purple-grad)" stroke-width="2" stroke-dasharray="10 20" fill="none" />
+                            <circle class="spin-circle-reverse" cx="250" cy="250" r="150" stroke="url(#purple-blue-grad)" stroke-width="1.5" stroke-dasharray="5 10 30 10" fill="none" />
+                            
+                            <!-- Heartbeat Line (ECG) Overlay -->
+                            <path class="ecg-line" d="M 50 250 L 170 250 L 190 200 L 210 320 L 230 150 L 250 350 L 270 230 L 290 270 L 310 250 L 450 250" fill="none" stroke="url(#cyan-purple-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            
+                            <!-- Pulse scanner bar -->
+                            <line class="pulse-scanner" x1="50" y1="120" x2="450" y2="120" stroke="rgba(0, 245, 212, 0.4)" stroke-width="2" stroke-dasharray="8 8" />
+
+                            <!-- Interactive Biotech grid points -->
+                            <g class="nodes-group">
+                                <circle class="node-pulse" cx="190" cy="200" r="6" fill="#00f5d4" />
+                                <circle class="node-pulse" cx="210" cy="320" r="6" fill="#9d4edd" />
+                                <circle class="node-pulse" cx="230" cy="150" r="8" fill="#3a86c8" />
+                                <circle class="node-pulse" cx="250" cy="350" r="7" fill="#00f5d4" />
+                                <circle class="node-pulse" cx="270" cy="230" r="6" fill="#9d4edd" />
+                            </g>
+
+                            <!-- Gradient Definitions -->
+                            <defs>
+                                <linearGradient id="cyan-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f5d4" />
+                                    <stop offset="100%" stop-color="#9d4edd" />
+                                </linearGradient>
+                                <linearGradient id="purple-blue-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#9d4edd" />
+                                    <stop offset="100%" stop-color="#3a86c8" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        
+                        <!-- Floating metrics panel (Holographic Card) -->
+                        <div class="hologram-badge animate-float">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            <div>
+                                <span class="badge-title">SYSTEM STATUS</span>
+                                <span class="badge-value">BME ACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-text">Scroll Down</span>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="about-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">A glimpse into my background</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-text-card glass-card">
+                        <div class="card-glow-bg"></div>
+                        <p class="about-bio">
+                            “Biomedical Engineering student with a strong interest in medical devices, IoT healthcare systems, programming, and research innovation. Passionate about developing impactful healthcare technologies and continuously improving technical and communication skills.”
+                        </p>
+                        <div class="about-pillars">
+                            <div class="pillar-item">
+                                <div class="pillar-icon"><i class="fa-solid fa-microscope"></i></div>
+                                <h4>Medical Devices</h4>
+                                <p>Fascinated by advanced instrumentation and sensor engineering for healthcare diagnostics.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon"><i class="fa-solid fa-network-wired"></i></div>
+                                <h4>IoT Healthcare</h4>
+                                <p>Designing smart, connected systems that track real-time patient analytics seamlessly.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                                <h4>Programming</h4>
+                                <p>Applying C, Python, and MATLAB logic to solve complex biological and engineering tasks.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics / Highlight Overlay Panel -->
+                    <div class="about-stats-panel">
+                        <div class="stat-card glass-card reveal-delay-1">
+                            <div class="stat-icon-wrapper purple"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <span class="stat-number">2028</span>
+                            <span class="stat-label">Graduation Year</span>
+                        </div>
+                        <div class="stat-card glass-card reveal-delay-2">
+                            <div class="stat-icon-wrapper cyan"><i class="fa-solid fa-chart-line"></i></div>
+                            <span class="stat-number">8.18</span>
+                            <span class="stat-label">Academic CGPA</span>
+                        </div>
+                        <div class="stat-card glass-card reveal-delay-3">
+                            <div class="stat-icon-wrapper blue"><i class="fa-solid fa-stethoscope"></i></div>
+                            <span class="stat-number">2+</span>
+                            <span class="stat-label">Specialist Projects</span>
+                        </div>
+                        <div class="stat-card glass-card reveal-delay-4">
+                            <div class="stat-icon-wrapper purple"><i class="fa-solid fa-user-doctor"></i></div>
+                            <span class="stat-number">15D</span>
+                            <span class="stat-label">Clinical Experience</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Academic Milestones</span>
+                    <h2 class="section-title">Education</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-date">2024 – 2028</div>
+                            <h3 class="timeline-degree">B.E Biomedical Engineering</h3>
+                            <h4 class="timeline-institution">Sona College of Technology</h4>
+                            <p class="timeline-university"><i class="fa-solid fa-award"></i> Anna University Affiliated</p>
+                            <div class="timeline-grade-badge">
+                                <span class="grade-label">CGPA</span>
+                                <span class="grade-value">8.18</span>
+                            </div>
+                            <p class="timeline-details">Actively engaging in medical electronics, anatomy studies, diagnostic systems, and engineering design concepts. Participating in hands-on clinical and research activities to build solid theoretical foundations and practical diagnostic skills.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Technical Competence</span>
+                    <h2 class="section-title">Skills & Knowledge</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Programming Skills -->
+                    <div class="skills-category-card glass-card">
+                        <h3 class="category-title"><i class="fa-solid fa-code"></i> Software & Coding</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">C Programming</span>
+                                <span class="skill-percentage">80%</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill purple" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-percentage">75%</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill cyan" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">MATLAB</span>
+                                <span class="skill-percentage">70%</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill blue" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biomedical Engineering Core -->
+                    <div class="skills-category-card glass-card">
+                        <h3 class="category-title"><i class="fa-solid fa-gears"></i> Core Engineering</h3>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Biomedical Instrumentation</span>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill cyan" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">CAD / Engineering Drawing</span>
+                                <span class="skill-percentage">75%</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="skill-progress-fill purple" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills Sub-Section -->
+                <div class="soft-skills-container">
+                    <h3 class="soft-skills-heading">Core Competencies & Soft Skills</h3>
+                    <div class="soft-skills-flex">
+                        <div class="soft-skill-badge glass-card-flat">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Communication</span>
+                        </div>
+                        <div class="soft-skill-badge glass-card-flat">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Teamwork</span>
+                        </div>
+                        <div class="soft-skill-badge glass-card-flat">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="soft-skill-badge glass-card-flat">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>Leadership</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Innovative Solutions</span>
+                    <h2 class="section-title">Academic Projects</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 Card -->
+                    <div class="project-card glass-card" data-project-id="incubator">
+                        <div class="project-card-header">
+                            <div class="project-icon"><i class="fa-solid fa-baby"></i></div>
+                            <div class="project-category">IoT Healthcare</div>
+                        </div>
+                        <div class="project-card-body">
+                            <h3 class="project-card-title">IoT-Based Smart Neonatal Incubator Monitoring</h3>
+                            <p class="project-card-summary">Developed a smart neonatal monitoring system with IoT technology for real-time health parameter monitoring and instant alert mechanisms.</p>
+                            <div class="project-tags">
+                                <span class="tag">Arduino</span>
+                                <span class="tag">IoT</span>
+                                <span class="tag">Microcontroller</span>
+                                <span class="tag">Labcentre</span>
+                            </div>
+                        </div>
+                        <div class="project-card-footer">
+                            <span class="btn-text">Read Details <i class="fa-solid fa-circle-chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 Card -->
+                    <div class="project-card glass-card" data-project-id="gas-mask">
+                        <div class="project-card-header">
+                            <div class="project-icon"><i class="fa-solid fa-mask-face"></i></div>
+                            <div class="project-category">Research & safety</div>
+                        </div>
+                        <div class="project-card-body">
+                            <h3 class="project-card-title">Bio-Active Herbal Multi-Gas Mask</h3>
+                            <p class="project-card-summary">Research-oriented project integrating herbal bio-active compounds for hazardous gas detection and neutralization to improve environmental safety.</p>
+                            <div class="project-tags">
+                                <span class="tag">Bio-Chemistry</span>
+                                <span class="tag">Sensor Tech</span>
+                                <span class="tag">Safety Eng</span>
+                                <span class="tag">Eco-Innovation</span>
+                            </div>
+                        </div>
+                        <div class="project-card-footer">
+                            <span class="btn-text">Read Details <i class="fa-solid fa-circle-chevron-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Internship Section -->
+        <section id="experience" class="experience-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Real-world Exposure</span>
+                    <h2 class="section-title">Internship</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="internship-wrapper">
+                    <div class="internship-card glass-card">
+                        <div class="card-glow-bg"></div>
+                        <div class="internship-header">
+                            <div class="internship-icon-box">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                            <div class="internship-title-box">
+                                <h3 class="internship-title">Hands-on Biomedical Training</h3>
+                                <h4 class="internship-org">Revathi Hospital</h4>
+                            </div>
+                            <div class="internship-duration">
+                                <span class="duration-badge"><i class="fa-solid fa-calendar-days"></i> 15 Days Intensive</span>
+                            </div>
+                        </div>
+                        
+                        <div class="internship-body">
+                            <p class="internship-description">
+                                “Hands-on training in biomedical instrumentation and clinical equipment handling in a real-time healthcare environment.”
+                            </p>
+                            
+                            <h4 class="internship-learning-title">Core Achievements & Duties:</h4>
+                            <ul class="internship-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Supervised operation, calibration, and troubleshooting of life-saving medical equipment.</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Observed clinical integration of ICU monitors, electrocardiograms, and diagnostic instrumentation.</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Coordinated with clinical engineering teams to implement preventive maintenance schedules.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements Section -->
+        <section id="achievements" class="achievements-section reveal">
+            <div class="container">
+                <div class="achievements-grid">
+                    <!-- Certifications side -->
+                    <div class="certs-column">
+                        <div class="section-header align-left">
+                            <span class="section-subtitle">Credential History</span>
+                            <h2 class="section-title">Certifications</h2>
+                            <div class="section-underline"></div>
+                        </div>
+
+                        <div class="certs-list">
+                            <div class="cert-card glass-card">
+                                <div class="cert-icon-wrapper"><i class="fa-solid fa-certificate"></i></div>
+                                <div class="cert-info">
+                                    <h3 class="cert-title">NPTEL – Design Thinking</h3>
+                                    <p class="cert-issuer">National Programme on Technology Enhanced Learning</p>
+                                </div>
+                            </div>
+
+                            <div class="cert-card glass-card">
+                                <div class="cert-icon-wrapper"><i class="fa-solid fa-certificate"></i></div>
+                                <div class="cert-info">
+                                    <h3 class="cert-title">Bio Invo Solution Workshop Certificate</h3>
+                                    <p class="cert-issuer">Bio Invo Solutions Research and Development</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements side -->
+                    <div class="achieves-column">
+                        <div class="section-header align-left">
+                            <span class="section-subtitle">Key Milestones</span>
+                            <h2 class="section-title">Achievements</h2>
+                            <div class="section-underline"></div>
+                        </div>
+
+                        <div class="achieves-grid">
+                            <div class="achieve-badge glass-card-flat">
+                                <div class="badge-icon"><i class="fa-solid fa-scroll"></i></div>
+                                <div class="badge-info">
+                                    <h4>Paper Presentation Participant</h4>
+                                    <p>Delivered technical insights and academic findings on state-of-the-art medical topics.</p>
+                                </div>
+                            </div>
+
+                            <div class="achieve-badge glass-card-flat">
+                                <div class="badge-icon"><i class="fa-solid fa-trophy"></i></div>
+                                <div class="badge-info">
+                                    <h4>Technical Event Participation</h4>
+                                    <p>Participated and excelled in high-level engineering challenges and tech symposiums.</p>
+                                </div>
+                            </div>
+
+                            <div class="achieve-badge glass-card-flat">
+                                <div class="badge-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                                <div class="badge-info">
+                                    <h4>Speaker Forum Participation</h4>
+                                    <p>Engaged in communicative panel talks regarding bio-innovative designs and public speaking.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal & Hobbies Section -->
+        <section id="hobbies" class="hobbies-section reveal">
+            <div class="container">
+                <div class="hobbies-grid">
+                    <!-- Languages -->
+                    <div class="languages-box glass-card">
+                        <h3 class="box-title"><i class="fa-solid fa-language"></i> Languages Known</h3>
+                        <div class="langs-flex">
+                            <div class="lang-tag">
+                                <span class="lang-name">English</span>
+                                <div class="lang-bar"><div class="fill" style="width: 90%"></div></div>
+                            </div>
+                            <div class="lang-tag">
+                                <span class="lang-name">Tamil</span>
+                                <div class="lang-bar"><div class="fill" style="width: 100%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hobbies -->
+                    <div class="interests-box glass-card">
+                        <h3 class="box-title"><i class="fa-solid fa-icons"></i> Hobbies & Interests</h3>
+                        <div class="hobbies-flex">
+                            <div class="hobby-item">
+                                <div class="hobby-icon purple"><i class="fa-solid fa-palette"></i></div>
+                                <span class="hobby-label">Designing</span>
+                            </div>
+                            <div class="hobby-item">
+                                <div class="hobby-icon cyan"><i class="fa-solid fa-book-open"></i></div>
+                                <span class="hobby-label">Reading</span>
+                            </div>
+                            <div class="hobby-item">
+                                <div class="hobby-icon blue"><i class="fa-solid fa-camera"></i></div>
+                                <span class="hobby-label">Photography</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Let's coordinate on research</span>
+                    <h2 class="section-title">Contact Me</h2>
+                    <div class="section-underline"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Info Panel -->
+                    <div class="contact-info-panel glass-card">
+                        <div class="card-glow-bg"></div>
+                        <h3>Get In Touch</h3>
+                        <p class="contact-intro">Feel free to reach out to coordinate on biomedical projects, research initiatives, internships, or academic collaboration.</p>
+                        
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="contact-detail">
+                                    <span class="label">Email Address</span>
+                                    <a href="mailto:lathikauma887@gmail.com" class="value">lathikauma887@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="contact-detail">
+                                    <span class="label">Phone Connection</span>
+                                    <a href="tel:+918610936997" class="value">+91 86109 36997</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="contact-detail">
+                                    <span class="label">Location Base</span>
+                                    <span class="value">Tiruppur, Tamil Nadu, India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-footer">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn glass-btn">
+                                <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Send Message Hologram Card -->
+                    <div class="contact-form-panel glass-card">
+                        <div class="card-glow-bg"></div>
+                        <h3>Send A Message</h3>
+                        <form id="contact-form" class="cyber-form" onsubmit="event.preventDefault(); alert('Message feature loaded! In a real environment, this sends secure analytics data.');">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Full Name</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-user"></i>
+                                        <input type="text" id="form-name" placeholder="John Doe" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-email">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-at"></i>
+                                        <input type="email" id="form-email" placeholder="john@example.com" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-message">Message Details</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-pen-nib"></i>
+                                        <textarea id="form-message" rows="4" placeholder="Hello Lathika, I am interested in collaborating on..." required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                Dispatch Message <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Pop-up Detail Modal -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="modal-close" aria-label="Close dialog">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            <div class="modal-header">
+                <span class="modal-category" id="modal-project-category">IoT HEALHCARE</span>
+                <h2 class="modal-title" id="modal-project-title">Project Title Placeholder</h2>
+                <div class="modal-tags" id="modal-project-tags"></div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tech-diagram">
+                    <!-- Animated Holographic ECG Grid in Modal -->
+                    <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" class="modal-diagram-svg">
+                        <path class="modal-ecg-path" d="M 0 75 L 120 75 L 140 30 L 160 120 L 180 15 L 200 135 L 220 60 L 240 85 L 260 75 L 400 75" fill="none" stroke="url(#modal-cyan-purple)" stroke-width="3" />
+                        <defs>
+                            <linearGradient id="modal-cyan-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#00f5d4" />
+                                <stop offset="100%" stop-color="#9d4edd" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="modal-text-content">
+                    <h3>Project Overview</h3>
+                    <p id="modal-project-desc">Detailed project description goes here.</p>
+                    
+                    <h3 class="modal-sub-title">System Architecture & Technical Scope</h3>
+                    <ul class="modal-specs-list" id="modal-project-specs">
+                        <!-- Dynamic specs inject -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <p class="footer-brand">&lt;LATHIKA.BME /&gt;</p>
+                <p class="footer-copy">&copy; 2026 M. Lathika. All Rights Reserved.</p>
+            </div>
+            <div class="footer-heartbeat">
+                <span>Designed & Built with <i class="fa-solid fa-heartbeat beat-icon"></i> by M. Lathika</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
